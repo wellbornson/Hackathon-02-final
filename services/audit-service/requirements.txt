@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+dapr
+pydantic
+pydantic-settings
+sqlmodel
+psycopg2-binary

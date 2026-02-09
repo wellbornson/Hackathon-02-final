@@ -1,0 +1,14 @@
+apiVersion: dapr.io/v1alpha1
+kind: Component
+metadata:
+  name: task-pubsub
+spec:
+  type: pubsub.kafka
+  version: v1
+  metadata:
+  - name: brokers
+    value: "redpanda-0.redpanda.default.svc.cluster.local:9092"
+  - name: consumerGroup
+    value: "todo-app-group"
+  - name: authType
+    value: "none"

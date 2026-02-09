@@ -1,0 +1,27 @@
+frontend:
+  replicaCount: 2
+  image:
+    repository: click-frontend
+    pullPolicy: Never # Use local Minikube images
+    tag: "v1"
+  service:
+    type: NodePort
+    port: 3000
+    targetPort: 3000
+    nodePort: 30000
+  env:
+    # URL to access backend from the browser (client-side) or server-side
+    # For Minikube/NodePort, this might need to be the Minikube IP if client-side.
+    # If server-side (Next.js), internal DNS works.
+    apiUrl: "http://backend-svc:5000"
+
+backend:
+  replicaCount: 2
+  image:
+    repository: click-backend
+    pullPolicy: Never
+    tag: "v1"
+  service:
+    type: ClusterIP
+    port: 5000
+    targetPort: 5000

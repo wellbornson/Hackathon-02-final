@@ -1,0 +1,21 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: reminder-checker
+spec:
+  schedule: "* * * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+          - name: reminder-checker
+            image: notification-service:latest
+            command: ["python", "-m", "src.reminders"]
+            env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: neon-db-secret
+                  key: connection-string
+          restartPolicy: OnFailure

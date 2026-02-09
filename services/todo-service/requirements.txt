@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+dapr
+dapr-ext-fastapi>=1.13.0
+cloudevents>=1.10.1
+pydantic
+pydantic-settings
+sqlmodel
+psycopg2-binary
+python-multipart
